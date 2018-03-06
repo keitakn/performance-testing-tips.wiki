@@ -54,3 +54,20 @@ Apacheをインストールすれば良いので、 `yum install httpd httpd-dev
 Time per request:       306.867 [ms] (mean)
 Time per request:       30.687 [ms] (mean, across all concurrent requests)
 ```
+
+# SSL/TLSのサーバに対するテスト
+
+まだ詳しくは試していないが以下のエラーが出て試験する事が出来なかった。
+
+```
+routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure:s23_clnt.c:769:
+SSL handshake failed (1).
+```
+
+`abs` コマンドなるものがあるらしいが私の環境ではインストールされていなかった。
+
+これは解決方法が分かり次第追記する。
+
+# 参考URL
+- [Apache Benchの結果の見方](https://qiita.com/nnmr/items/2be82691e19da261c4e4)
+- [Apache Benchでサクッと性能テスト])(https://qiita.com/halpas/items/a75bb2c9fcf5c67e8057)
