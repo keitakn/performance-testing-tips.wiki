@@ -46,4 +46,13 @@ rootユーザーで作業を行う。
 ```
 cd /opt
 curl -O http://ftp.kddilabs.jp/infosystems/apache//jmeter/binaries/apache-jmeter-4.0.tgz
+tar xvzf apache-jmeter-4.0.tgz
+mv apache-jmeter-4.0 apache-jmeter
+```
+
+```
+[root@ip-10-0-0-98 ~]# echo 'export PATH=$PATH:/opt/apache-jmeter/bin/' >> /etc/profile.d/jmeter.sh
+[root@ip-10-0-0-98 ~]# cat /etc/profile.d/jmeter.sh
+export PATH=$PATH:/opt/apache-jmeter/bin/
+[root@ip-10-0-0-98 ~]# source /etc/profile.d/jmeter.sh
 ```
