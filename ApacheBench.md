@@ -70,4 +70,4 @@ SSL handshake failed (1).
 
 # 参考URL
 - [Apache Benchの結果の見方](https://qiita.com/nnmr/items/2be82691e19da261c4e4)
-- [Apache Benchでサクッと性能テスト])(https://qiita.com/halpas/items/a75bb2c9fcf5c67e8057)
+- [Apache Benchでサクッと性能テスト](https://qiita.com/halpas/items/a75bb2c9fcf5c67e8057)
