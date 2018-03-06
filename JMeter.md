@@ -1,0 +1,38 @@
+# 　インストール
+
+## `Amazon Linux AMI 2017.09.1` の場合
+
+### Java8をインストールし使える状態にする
+
+事前準備として下記のようにJavaのバージョンが7系なので8系にバージョンアップしておく。
+
+```
+$ java -version
+
+java version "1.7.0_161"
+```
+
+`sudo yum install java-1.8.0-openjdk.x86_64 java-1.8.0-openjdk-devel.x86_64` を実行してインストールを行う。
+
+`sudo alternatives --config java` を実行する。
+
+```
+2 プログラムがあり 'java' を提供します。
+
+  選択       コマンド
+-----------------------------------------------
+*+ 1           /usr/lib/jvm/jre-1.7.0-openjdk.x86_64/bin/java
+   2           /usr/lib/jvm/jre-1.8.0-openjdk.x86_64/bin/java
+
+Enter を押して現在の選択 [+] を保持するか、選択番号を入力します:
+```
+
+"2" を選択する。
+
+`java -version` を実行するとopenjdkのバージョンが1.8系に切り替わっている事を確認出来る。
+
+```
+openjdk version "1.8.0_161"
+OpenJDK Runtime Environment (build 1.8.0_161-b14)
+OpenJDK 64-Bit Server VM (build 25.161-b14, mixed mode)
+```
