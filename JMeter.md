@@ -36,3 +36,14 @@ openjdk version "1.8.0_161"
 OpenJDK Runtime Environment (build 1.8.0_161-b14)
 OpenJDK 64-Bit Server VM (build 25.161-b14, mixed mode)
 ```
+
+### JMeterのインストール
+
+rootユーザーで作業を行う。
+
+[公式サイト](http://jmeter.apache.org/download_jmeter.cgi) からBinariesをDownloadする。
+
+```
+cd /opt
+curl -O http://ftp.kddilabs.jp/infosystems/apache//jmeter/binaries/apache-jmeter-4.0.tgz
+```
