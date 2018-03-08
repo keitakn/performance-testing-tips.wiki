@@ -56,3 +56,6 @@ mv apache-jmeter-4.0 apache-jmeter
 export PATH=$PATH:/opt/apache-jmeter/bin/
 [root@ip-10-0-0-98 ~]# source /etc/profile.d/jmeter.sh
 ```
+
+# 参考記事
+- [Jmeterを使用した負荷試験でのちょっとした注意点](https://www.skyarch.net/blog/?p=5492)
