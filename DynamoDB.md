@@ -18,5 +18,18 @@
 
 一応リリース後でも変更する事は可能なので、リリース後実測値に合わせて適切なパラメータに調整しておく事が必要。（ただしギリギリを狙いすぎるのは危険）
 
+## キャパシティの消費について
+
+まず大前提としてホットパーティションというアンチパターンを避ける事。
+
+※ 詳しくは [コンセプトから学ぶAmazon DynamoDB【複合キーテーブル篇】](https://dev.classmethod.jp/cloud/aws/conceptual-learning-about-dynamodb-composite-key/) を参照。
+
+ある程度のデータ量になってくると、特定のパーティションだけにアクセス集中した時、キャパシティの消費が早くなってしまうので設定した値より性能が出ない現象が発生してしまう。
+
+範囲検索が必要なテーブルは慎重に設計する。
+
 # 参考記事
+- [DynamoDB のベストプラクティス テーブルのベストプラクティス](https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/GuidelinesForTables.html)
 - [DynamoDBの料金を最適化しよう【初級編】](https://dev.classmethod.jp/cloud/aws/optimize-costs-of-dynamodb/)
+- [コンセプトから学ぶAmazon DynamoDB【複合キーテーブル篇】](https://dev.classmethod.jp/cloud/aws/conceptual-learning-about-dynamodb-composite-key/)
+- [DynamoDB ベストプラクティス](https://qiita.com/inouet/items/bcf9467a65b27c362ecf)
