@@ -28,6 +28,8 @@
 
 範囲検索が必要なテーブルは慎重に設計する。
 
+例え設計がまともでも性能試験の際に同じユーザーIDを使いまわして高負荷をかけるとホットパーティションが発生してしまうので、ユーザーID等は実際の同時接続数に近い分だけ用意しておく事。（JMeterの場合は `CSV DATA Set Config` とか `Random Variable` を使うと実現可能）
+
 # 参考記事
 - [DynamoDB のベストプラクティス テーブルのベストプラクティス](https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/GuidelinesForTables.html)
 - [DynamoDBの料金を最適化しよう【初級編】](https://dev.classmethod.jp/cloud/aws/optimize-costs-of-dynamodb/)
