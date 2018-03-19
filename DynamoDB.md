@@ -1,5 +1,3 @@
-# [WIP] 現在執筆中です。
-
 # パフォーマンスチューニング
 
 ## キャパシティーユニット
@@ -35,3 +33,29 @@
 - [DynamoDBの料金を最適化しよう【初級編】](https://dev.classmethod.jp/cloud/aws/optimize-costs-of-dynamodb/)
 - [コンセプトから学ぶAmazon DynamoDB【複合キーテーブル篇】](https://dev.classmethod.jp/cloud/aws/conceptual-learning-about-dynamodb-composite-key/)
 - [DynamoDB ベストプラクティス](https://qiita.com/inouet/items/bcf9467a65b27c362ecf)
+
+## 読み込み性能
+
+実際に性能試験を行った記録をいくつか下記に記載する。
+
+なお試験はAPI GatewayからLambdaを実行しLambda関数の中でDynamoDBを呼び出した形で実装。（言語はNode.js 6.10のランタイムを使用）
+
+HTTPリクエストを送る攻撃用クライアントはパブリックIPを持つEC2インスタンスを用意。
+
+### スレッド数（同時接続ユーザー） 60で100rpsの負荷を20分間実施（読み込みキャパシティは100に設定）
+
+99%Lineでも119msとレイテンシは悪くない。
+
+![read100rps](https://user-images.githubusercontent.com/11032365/37575330-f71a1b72-2b69-11e8-881b-c9cb738d600a.png)
+
+100までキャパシティユニットは100に設定したが若干の余裕があった。
+
+### スレッド数（同時接続ユーザー） 60で200rpsの負荷を20分間実施（キャパシティを120に設定）
+
+同じくレイテンシは悪くない。
+
+![read200rps-2](https://user-images.githubusercontent.com/11032365/37575550-20526cd2-2b6b-11e8-9856-b6e747dfa340.png)
+
+キャパシティユニットは120で耐えられたが、結構ギリギリなので実運用では余裕を持って設定したほうが良さそう。
+
+![capacity2](https://user-images.githubusercontent.com/11032365/37575590-43b54794-2b6b-11e8-8d11-f8069daa98b2.png)
