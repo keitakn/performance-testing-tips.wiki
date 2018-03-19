@@ -78,4 +78,10 @@ HTTPリクエストを送る攻撃用クライアントはパブリックIPを�
 
 ### スレッド数（同時接続ユーザー） 60で200rpsの負荷を20分間実施（キャパシティを220に設定）
 
+レイテンシはそれほど悪くない。
+
+![200rps](https://user-images.githubusercontent.com/11032365/37576471-f156ac72-2b6f-11e8-9011-70e1516ef06c.png)
+
+書き込みキャパシティは200のラインで横ばい。
+
 <img width="909" alt="capacityunit200" src="https://user-images.githubusercontent.com/11032365/37576452-d42ec102-2b6f-11e8-8909-f522c34718a3.png">
