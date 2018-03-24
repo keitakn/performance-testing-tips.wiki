@@ -1,3 +1,8 @@
+# [WIP] 現在執筆中です
+
+障害試験についても記載しておく。
+https://dev.classmethod.jp/cloud/aws/recovery-test-aurora/
+
 # 注意点
 
 テストデータを入れようとすると以下のエラーが発生する場合がある。
