@@ -1,0 +1,14 @@
+# 注意点
+
+テストデータを入れようとすると以下のエラーが発生する場合がある。
+
+`ERROR 2013 (HY000) at line 71: Lost connection to MySQL server during query`
+
+大量のデータを一気にインポートしようとするとこのような結果になる。
+
+一時的に `wait_timeout` や `max_allowed_packet` 等を見直す必要がある。
+
+参考記事があるのでいくつか記載しておく。
+
+- [Amazon RDS MySQL DB インスタンスへの接続時に発生する「MySQL server has gone away」エラーの解決方法を教えてください。](https://aws.amazon.com/jp/premiumsupport/knowledge-center/rds-sql-server-gone-away/)
+- [MySQLである程度大きいダンプファイルのインポートを行った際のERROR 2013 (HY000) at line : Lost connection to MySQL server during queryエラーの解決策](https://qiita.com/shy_azusa/items/9f6ba519cfda626db52b)
