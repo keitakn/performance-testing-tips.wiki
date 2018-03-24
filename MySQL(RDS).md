@@ -17,3 +17,4 @@ https://dev.classmethod.jp/cloud/aws/recovery-test-aurora/
 
 - [Amazon RDS MySQL DB インスタンスへの接続時に発生する「MySQL server has gone away」エラーの解決方法を教えてください。](https://aws.amazon.com/jp/premiumsupport/knowledge-center/rds-sql-server-gone-away/)
 - [MySQLである程度大きいダンプファイルのインポートを行った際のERROR 2013 (HY000) at line : Lost connection to MySQL server during queryエラーの解決策](https://qiita.com/shy_azusa/items/9f6ba519cfda626db52b)
+- [MySQL で Lost connection to MySQL server during query エラーが出た場合](https://obel.hatenablog.jp/entry/20170219/1487486892)
