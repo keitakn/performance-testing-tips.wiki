@@ -80,7 +80,7 @@ X-RateLimit-Remaining: 599999
 
 ## ボトルネックが分からない時はプロファイラを有効活用する
 
-Xdebug のプロファイラ機能を利用するのが簡単。
+### Xdebugのプロファイラ機能を利用する
 
 yum でインストールした場合 `/etc/php.d/15-xdebug.ini` というファイルがあるので以下のように記載する。
 
@@ -116,3 +116,15 @@ drwxrwxrwt 6 root  root    40960  3月 25 21:50 ..
 -rw-r--r-- 1 nginx nginx 2303350  3月 25 21:52 cachegrind.out.20546
 -rw-r--r-- 1 nginx nginx  235512  3月 25 21:52 cachegrind.out.20546.0ac9bf
 ```
+
+`qcachegrind` というツールで生成されたファイルを読み込む。
+
+Macの場合は以下のコマンドでインストール可能。
+
+```
+brew install graphviz qt qcachegrind
+```
+
+`qcachegrind` を実行するとGUIが立ち上がるので、ファイルの読み込みを行うとプロファイル結果が確認出来る。
+
+（参考）[XDebugとqcachegrindを使ってPHPアプリのパフォーマンスボトルネックを見つける](https://qiita.com/yudsuzuk/items/c3bafdceea77a8544e25)
