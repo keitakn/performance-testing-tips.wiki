@@ -77,3 +77,42 @@ X-RateLimit-Remaining: 599999
 ```
 
 実際、本番運用時では1つのクライアントからこのような大量なリクエストが来る事はないので（あったとしたらそれは何らかの攻撃）負荷試験終了後は最適な値に戻しておくのを忘れずに。
+
+## ボトルネックが分からない時はプロファイラを有効活用する
+
+Xdebug のプロファイラ機能を利用するのが簡単。
+
+yum でインストールした場合 `/etc/php.d/15-xdebug.ini` というファイルがあるので以下のように記載する。
+
+```
+zend_extension=xdebug.so
+xdebug.profiler_enable = 1
+xdebug.profiler_output_dir = /tmp/cachegrind
+```
+
+`/tmp/cachegrind` というディレクトリはどこでも良いがディレクトリを作成して書き込み権限を与えておく事。
+
+`php -v` を実行して以下のように表示されていればXdebugが有効になっている。
+
+```
+PHP 7.2.3 (cli) (built: Feb 28 2018 08:56:32) ( NTS )
+Copyright (c) 1997-2018 The PHP Group
+Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies
+    with Zend OPcache v7.2.3, Copyright (c) 1999-2018, by Zend Technologies
+    with Xdebug v2.6.0, Copyright (c) 2002-2018, by Derick Rethans
+```
+
+設定変更後は `php-fpm` や `nginx` の再起動が必要なので再起動する。
+
+再起動後にHTTPリクエストを送るとサーバ側に以下のようなファイルが生成される。
+
+```
+[root@ip-192-1-1-23 cachegrind]# pwd
+/tmp/cachegrind
+[root@ip-192-1-1-23 cachegrind]# ls -la
+合計 2532
+drwxrwxrwx 2 root  root     4096  3月 25 21:52 .
+drwxrwxrwt 6 root  root    40960  3月 25 21:50 ..
+-rw-r--r-- 1 nginx nginx 2303350  3月 25 21:52 cachegrind.out.20546
+-rw-r--r-- 1 nginx nginx  235512  3月 25 21:52 cachegrind.out.20546.0ac9bf
+```
