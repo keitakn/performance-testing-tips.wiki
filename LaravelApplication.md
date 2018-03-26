@@ -128,3 +128,117 @@ brew install graphviz qt qcachegrind
 `qcachegrind` を実行するとGUIが立ち上がるので、ファイルの読み込みを行うとプロファイル結果が確認出来る。
 
 （参考）[XDebugとqcachegrindを使ってPHPアプリのパフォーマンスボトルネックを見つける](https://qiita.com/yudsuzuk/items/c3bafdceea77a8544e25)
+
+### tideways/php-xhprof-extension
+
+好みの問題かもしれないが `tideways` のほうがプロファイル結果を見やすい。
+
+[こちら](https://tideways.io/profiler/xhprof-for-php7) の手順でインストールを行う。
+
+プロファイル対象のファイルに以下のコードを挿入する必要がある。
+
+```
+// プロファイル開始
+tideways_xhprof_enable(TIDEWAYS_XHPROF_FLAGS_MEMORY | TIDEWAYS_XHPROF_FLAGS_CPU);
+
+// アプリケーションの処理
+
+// プロファイル終了
+$data = tideways_xhprof_disable();
+file_put_contents(
+    sys_get_temp_dir() . '/' . uniqid() . '.yourAppName.xhprof',
+    serialize($data)
+);
+```
+
+LaravelApplicationの場合は `public/index.php` の先頭に「プロファイル開始」のコードを入れ、同ファイルの最終行に「プロファイル終了」のコードを入れると良い。
+
+`sys_get_temp_dir()` は `/tmp` を返す（AmazonLinuxの場合）
+
+この場合は `/tmp` にプロファイル結果のファイルが出力される。
+
+Web上で結果を確認したいので [xhprof](https://github.com/phacility/xhprof) をサーバにインストールする（普通にgit cloneでOK）
+
+[xhprof](https://github.com/phacility/xhprof) のREADMEに書いてあるように `xhprof_html` をドキュメントルートに設定すればOK。
+
+以下に nginxでの設定例を載せておく。（結構余計な設計も混ざっているので適宜削って下さい）
+
+```
+server {
+    #--------------------
+    # 基本設定
+    #--------------------
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name localhost;
+
+    # ドキュメントルートの設定
+    root /opt/xhprof/xhprof_html;
+    index index.html index.htm index.php;
+
+    # アクセスログの設定
+    access_log /var/log/nginx/xhprof_access.log;
+    # エラーログの設定
+    error_log /var/log/nginx/xhprof_error.log;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        try_files $uri = 404;
+        include /etc/nginx/fastcgi_params;
+        fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+
+        fastcgi_index index.php;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PATHINFO $fastcgi_path_info;
+        fastcgi_param PATH_TRANSLATED $document_root$fastcgi_path_info;
+    }
+
+    error_page 404 /index.php;
+
+    #--------------------
+    # 静的ファイル設定
+    #--------------------
+    # 画像やCSSにはキャッシュの有効期限を設定＆アクセスログOFF
+    location ~ \.(html|css|js|jpe?g|png|gif|svg|mpg|flv|swf)$ {
+         expires 10d;
+         access_log off;
+         break;
+    }
+
+    # .gitや.htaccessにはアクセス禁止
+    location ~ /\.(ht|git|svn) {
+        deny all;
+    }
+
+    # faviconへのアクセスは記録しない
+    location = /favicon.ico {
+        access_log off;
+        log_not_found off;
+    }
+
+    # robots.txtへのアクセスは記録しない
+    location = /robots.txt {
+        access_log off;
+        log_not_found off;
+    }
+}
+```
+
+`/tmp` に `*.xhprof` ファイルがあればそれを自動的に読みとる。
+
+このままでも最低限の用途としては十分だがコールスタックの様子を画像で見れるようにするとさらに便利なので以下のツールをインストールしておく。
+
+```
+yum install graphviz graphviz-gd
+```
+
+`[View Full Callgraph]` と書いてあるリンクをクリックすると以下のようにコールスタックの様子が画像で確認出来る。
+
+※ 小さくて分かりにくいが赤くなっている部分がボトルネックである。
+
+![calls](https://user-images.githubusercontent.com/11032365/37892003-55696d48-3111-11e8-8778-88ed90e4ec89.jpg)
