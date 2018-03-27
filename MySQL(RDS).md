@@ -3,7 +3,7 @@
 障害試験についても記載しておく。
 https://dev.classmethod.jp/cloud/aws/recovery-test-aurora/
 
-# 注意点
+# テストデータ投入時の注意点
 
 テストデータを入れようとすると以下のエラーが発生する場合がある。
 
@@ -29,6 +29,29 @@ https://dev.classmethod.jp/cloud/aws/recovery-test-aurora/
 - wait_timeout
 
 データの投入が終わったら値を元に戻すのを忘れないように。
+
+# max_connectionsの設定
+
+AmazonAuroraの場合は初期設定で以下のようになっている。
+
+`GREATEST({log(DBInstanceClassMemory/805306368)*45},{log(DBInstanceClassMemory/8187281408)*1000})`
+
+`db.t2.small` のような安いインスタンスだと下記のように45が初期値になっている。
+
+```
+mysql> SHOW VARIABLES LIKE '%max_connections%';
++------------------------------+-------+
+| Variable_name                | Value |
++------------------------------+-------+
+| aurora_max_connections_limit | 16000 |
+| max_connections              | 45    |
++------------------------------+-------+
+2 rows in set (0.01 sec)
+```
+
+さすがに45とかだと心ともないので、実際の目標値に合わせて調整していく必要がある。
+
+増やしすぎるとメモリを使いすぎる危険性もあるので試験をしながら最適値を探していくしかない。
 
 # 参考資料
 
