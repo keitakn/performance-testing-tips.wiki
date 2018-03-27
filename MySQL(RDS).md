@@ -29,3 +29,8 @@ https://dev.classmethod.jp/cloud/aws/recovery-test-aurora/
 - wait_timeout
 
 データの投入が終わったら値を元に戻すのを忘れないように。
+
+# 参考資料
+
+- [[Aurora事例祭り]Amazon Aurora を使いこなすためのベストプラクティス](https://www.slideshare.net/AmazonWebServicesJapan/auroraamazon-aurora)
+- [Amazon Auroraを始めるためのパラメータ資料](http://blog.father.gedow.net/2016/05/23/amazon-aurora-parameter/)
