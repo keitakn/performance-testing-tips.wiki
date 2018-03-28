@@ -48,3 +48,4 @@ net.core.somaxconn = 65535
 - [覚えておきたいカーネルパラメータの変更方法](https://qiita.com/masahixixi/items/14630b501d8fb8aee477)
 - [net.ipv4.tcp_tw_recycle は廃止されました ― その危険性を理解する](https://qiita.com/tmshn/items/b49f1b51bfc472968b30)
 - [Linuxカーネルのチューニング](https://gist.github.com/koudaiii/035120ed116ecf6f1b06)
+- [EC2の基礎 パフォーマンスを100%引き出すオプション設定](https://www.slideshare.net/skikuchi/akibaaws-ec2-100)
