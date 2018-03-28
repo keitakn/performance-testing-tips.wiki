@@ -47,4 +47,4 @@ net.core.somaxconn = 65535
 - [ぜんぶTIME_WAITのせいだ！](https://qiita.com/kuni-nakaji/items/c07004c7d9e5bb683bc2)
 - [覚えておきたいカーネルパラメータの変更方法](https://qiita.com/masahixixi/items/14630b501d8fb8aee477)
 - [net.ipv4.tcp_tw_recycle は廃止されました ― その危険性を理解する](https://qiita.com/tmshn/items/b49f1b51bfc472968b30)
-- [AmazonLinuxの初期設定：インスタンス立ち上げたらまずやること](https://qiita.com/teco_naka/items/73921468620b5495e3de)
+- [Linuxカーネルのチューニング](https://gist.github.com/koudaiii/035120ed116ecf6f1b06)
