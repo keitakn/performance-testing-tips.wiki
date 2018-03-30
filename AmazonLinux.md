@@ -18,7 +18,7 @@ net.ipv4.ip_local_port_range = 18000 65535
 # RFC1337に準拠させる。
 # TIME_WAIT状態のときにRSTを受信した場合、TIME_WAIT期間の終了を待たずにそのソケットをクローズする
 net.ipv4.tcp_rfc1337 = 1
-FIN-WAIT2からTIME_WAITに遷移する時間の設定(秒)
+# FIN-WAIT2からTIME_WAITに遷移する時間の設定(秒)
 net.ipv4.tcp_fin_timeout = 10
 # TCP/IP が、既存の接続で応答されていないkeepalive・メッセージを再送する回数
 net.ipv4.tcp_keepalive_probes = 5
