@@ -57,6 +57,21 @@ export PATH=$PATH:/opt/apache-jmeter/bin/
 [root@ip-10-0-0-98 ~]# source /etc/profile.d/jmeter.sh
 ```
 
+# 注意点
+
+## 負荷クライアント側でDNSキャッシュを無効化する
+
+古いバージョンのJMeterだと起動scriptを修正している例を見かけるが、バージョン `4.0` で確認では `[JMeterインストールディレクトリ]/bin/jmeter.properties` に以下を追記しておけばOK。
+
+```
+sun.net.inetaddr.ttl=0
+sun.net.inetaddr.negative.ttl=0
+```
+
+[Amazon EC2から負荷テストを行うときの落とし穴と対策](https://dev.classmethod.jp/cloud/pitfalls-and-steps-loadtesting-on-ec2/) という記事が参考になった。
+
+それから余談だが ELB、ALB、NLB 等のロードバランサーを挟んで試験を行う場合は 各AZ毎に均等にインスタンスを配置しないと特定のサーバにアクセスが偏る現象が発生した。
+
 # 参考記事
 - [Jmeterを使用した負荷試験でのちょっとした注意点](https://www.skyarch.net/blog/?p=5492)
 - [JMeter の利用方法(4) – タイマによるスループットの制限方法](https://keis-software.com/2013/11/11/jmeter-%E3%81%AE%E5%88%A9%E7%94%A8%E6%96%B9%E6%B3%954-%E3%82%BF%E3%82%A4%E3%83%9E%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B9%E3%83%AB%E3%83%BC%E3%83%97%E3%83%83%E3%83%88%E3%81%AE%E5%88%B6/)
