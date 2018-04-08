@@ -68,6 +68,14 @@ sun.net.inetaddr.ttl=0
 sun.net.inetaddr.negative.ttl=0
 ```
 
+※ バージョン4.0の場合は以下の記述を追加する
+
+```
+httpclient4.time_to_live=0
+```
+
+元々コメントアウトされているので、それを少し変えてあげればOK。
+
 [Amazon EC2から負荷テストを行うときの落とし穴と対策](https://dev.classmethod.jp/cloud/pitfalls-and-steps-loadtesting-on-ec2/) という記事が参考になった。
 
 それから余談だが ELB、ALB、NLB 等のロードバランサーを挟んで試験を行う場合は 各AZ毎に均等にインスタンスを配置しないと特定のサーバにアクセスが偏る現象が発生した。
