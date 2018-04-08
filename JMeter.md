@@ -74,16 +74,12 @@ sun.net.inetaddr.negative.ttl=0
 
 ## その他やっておいたほうが良い設定
 
-languageとlocaleを変更する。
-
 `[JMeterインストールディレクトリ]/bin/jmeter.properties` の以下の記述を変更する。
 
 ```
+# languageとlocaleを変更
 language=ja
 locales.add=ja
-```
-
-```
 # ログファイル名を変更（日時単位）
 jmeter.save.saveservice.timestamp_format=yyyy/MM/dd HH:mm:ss.SSS
 # ソケット枯渇を防ぐため、TCP/IPのTTLを0に
