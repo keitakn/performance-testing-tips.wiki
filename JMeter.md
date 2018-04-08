@@ -80,6 +80,17 @@ httpclient4.time_to_live=0
 
 それから余談だが ELB、ALB、NLB 等のロードバランサーを挟んで試験を行う場合は 各AZ毎に均等にインスタンスを配置しないと特定のサーバにアクセスが偏る現象が発生した。
 
+## 言語を変更する
+
+languageとlocaleを変更する。
+
+`[JMeterインストールディレクトリ]/bin/jmeter.properties` の以下の記述を変更する。
+
+```
+language=ja
+locales.add=ja
+```
+
 ## master、slave構成を作る
 JMeterはmaster、slave構成を取る事が出来る。
 
