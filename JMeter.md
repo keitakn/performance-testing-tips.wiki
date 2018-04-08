@@ -108,6 +108,12 @@ AWSで利用する前提で構築手順を記載する。
 
 ![jmeter-security-group](https://user-images.githubusercontent.com/11032365/38467041-a41f05a4-3b6d-11e8-9337-d03258542f67.png)
 
+もしこれでも起動しない場合は下記のように全ポートを開放してみる。
+
+![jmeter-security-group2](https://user-images.githubusercontent.com/11032365/38470985-dc37cfa6-3ba5-11e8-882f-e2188f26091e.png)
+
+ただしセキュリティ的に非常に危険なので、やる場合は必ずセキュリティグループでJMeter間の通信のみ許可する形を取る事。
+
 ### slaveサーバの構築
 
 この資料に記載してある `JMeterのインストール` と同様の手順で構築を行う。
