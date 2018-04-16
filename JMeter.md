@@ -168,6 +168,16 @@ Copy the generated rmi_keystore.jks to jmeter/bin folder or reference it in prop
 
 なお、`rmi_keystore.jks`の有効期限は7日間なので、7日後に再度作成する必要がある。
 
+### slaveサーバでの実行方法
+
+masterサーバ上で以下のように実行する。
+
+```
+jmeter -n -t jmeter/scenario/registration.jmx -l log.jtl -e -o report -r
+```
+
+`-r` がポイント。これを付ける事で繋がっている全てのslaveサーバを利用してリクエストが行われる事になる。
+
 # 参考記事
 - [Jmeterを使用した負荷試験でのちょっとした注意点](https://www.skyarch.net/blog/?p=5492)
 - [JMeter の利用方法(4) – タイマによるスループットの制限方法](https://keis-software.com/2013/11/11/jmeter-%E3%81%AE%E5%88%A9%E7%94%A8%E6%96%B9%E6%B3%954-%E3%82%BF%E3%82%A4%E3%83%9E%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B9%E3%83%AB%E3%83%BC%E3%83%97%E3%83%83%E3%83%88%E3%81%AE%E5%88%B6/)
